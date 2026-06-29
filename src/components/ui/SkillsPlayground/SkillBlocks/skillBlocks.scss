@@ -1,0 +1,126 @@
+@use "../../../../styles/abstracts/variables" as *;
+
+
+// SKILL BLOCKS (DOM Elements)
+.skill-block {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 90px;
+  height: 75px;
+  background: var(--blocksBgColor);
+  border: 1px solid var(--blocksBorderColor);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 0.5rem;
+  box-shadow: var(--blocksShadow);
+  cursor: grab;
+  user-select: none;
+  pointer-events: auto;
+  z-index: 7;
+  padding: 2rem 0rem;
+  transform-origin: center; // Smooth origin for perfect sync with Matter.js center-of-mass
+  will-change: transform;
+  transition: background 0.27s ease-in-out;
+
+  .skill-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--blocksImgBgColor);
+    box-shadow: var(--blocksImgShadow);
+    border: 1px solid var(--borderColor);
+    padding: 0.3rem;
+
+    .skill-icon {
+      width: 2rem;
+      height: 2rem;
+    }
+  }
+
+  .skill-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  &:active,
+  &.is-dragging {
+    cursor: grabbing;
+    background: var(--blocksDragColor);
+
+    .skill-icon-wrapper {
+      background: var(--blocksDragImgColor);
+    }
+  }
+}
+
+// RESPONSIVE ------------------------------------------------
+
+// TABLET
+@media (max-width: $lg) {
+  .skill-block {
+    height: 60px;
+    padding: 1.2rem 0rem;
+
+    .skill-icon-wrapper {
+      .skill-icon {
+        width: 2rem;
+        height: 2rem;
+      }
+    }
+
+    .skill-title {
+      display: none;
+    }
+  }
+}
+
+// TABLET
+@media (max-width: $md) {
+  .skill-block {
+    .skill-icon-wrapper {
+      .skill-icon {
+        width: 1.8rem;
+        height: 1.8rem;
+      }
+    }
+
+    .skill-title {
+      font-size: 0.77rem;
+    }
+  }
+}
+
+// MOBILE (Marquee Layout Override)
+@media (max-width: 500px) {
+  .skill-block {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 130px;
+    height: 160px;
+    padding: 1rem 0rem;
+    cursor: default;
+    gap: 1.5rem;
+
+    .skill-icon-wrapper {
+      .skill-icon {
+        width: 4rem;
+        height: 4rem;
+      }
+    }
+
+    .skill-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #fff;
+      display: block;
+    }
+  }
+}

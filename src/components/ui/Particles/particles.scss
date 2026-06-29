@@ -1,0 +1,14 @@
+@use "../../../styles/abstracts/variables" as *;
+
+.particles{
+  position: absolute !important;
+  top: -50 !important;
+  left: -30px !important;
+  opacity: 0.3;
+}
+
+@media (max-width: $sm) {
+  .particles {
+    display: none;
+  }
+}

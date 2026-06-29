@@ -1,0 +1,303 @@
+@use "../../styles/abstracts/variables" as *;
+
+
+.contact-container {
+  min-height: 100vh;
+  position: relative;
+  z-index: 10;
+  display: flex;
+
+  // LEFT SECTION
+  .contact-left {
+    display: flex;
+    position: relative;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    min-height: 100%;
+  }
+
+  // RIGHT SECTION
+  .contact-right {
+    flex: 1.3;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    margin-top: -6.5rem;
+
+    .second-heading {
+      margin-top: -0.3rem;
+    }
+
+    .contact-content {
+      width: 100%;
+      margin-top: 1.8rem;
+
+      .box {
+        position: relative; // ADD
+        overflow: hidden;
+        box-shadow: var(--boxShadow);
+        border: 1px solid var(--contactBorderColor);
+        width: 100%;
+        border-radius: 0.5rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 5rem 5rem;
+
+        .heading {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 1.5rem;
+
+          .header {
+            font-size: 2.8rem;
+            font-weight: 600;
+            text-align: center;
+            color: var(--contactHeader)
+          }
+
+          .sub-header {
+            color: var(--aboutMeTextColor);
+            font-size: 1.2rem;
+            font-weight: 500;
+            letter-spacing: 0.02rem;
+            line-height: 1.7rem;
+            text-align: center;
+            width: 82%;
+          }
+        }
+
+        .buttons {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-top: 2.5rem;
+          gap: 1.5rem;
+
+          .linkedin-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 2.5rem !important;
+            width: 13rem !important;
+            font-weight: 600 !important;
+
+            .text {
+              font-size: 0.9rem !important;
+            }
+          }
+
+          .github {
+            display: flex;
+            gap: 0.3rem;
+
+            .github-icon {
+              margin-bottom: -0.1rem;
+              color: var(--contactGithubColor);
+            }
+          }
+
+        }
+      }
+    }
+  }
+}
+
+
+// DARK MODE - Lottie ko bright karo
+[data-theme="dark"] {
+  .contact-left {
+    >div {
+      filter: invert(1) hue-rotate(110deg) brightness(0.8);
+    }
+  }
+}
+
+
+// RESPONSIVE ------------------------------------------------
+
+// TABLET + MOBILE
+@media (max-width: $lg) {
+  .contact-container {
+    flex-direction: column-reverse;
+    padding-top: 5rem;
+    align-items: center;
+
+    .contact-left {
+      margin-top: 2rem;
+      width: 70%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contact-right {
+      width: 100%;
+      margin-top: 0;
+      padding-left: 3.6rem;
+
+      .contact-content {
+        .box {
+          .heading {
+            .header {
+              font-size: 2.6rem;
+              width: 100%;
+            }
+
+            .sub-header {
+              font-size: 1.3rem;
+              width: 95%;
+            }
+          }
+        }
+      }
+    }
+
+    .blur-container {
+      display: none;
+    }
+  }
+}
+
+// TABLET - md
+@media (max-width: 767px) {
+  .contact-container {
+    padding-top: 3rem;
+
+    .contact-left {
+      margin-bottom: 0rem;
+      margin-top: 0rem;
+      width: 80%;
+    }
+
+    .contact-right {
+      justify-content: flex-start;
+      width: 100%;
+      margin-top: 0;
+      padding-left: 1.8rem;
+
+      .contact-content {
+        .box {
+          padding: 5rem 2rem;
+
+          .heading {
+            .header {
+              font-size: 2.3rem;
+              width: 100%;
+            }
+
+            .sub-header {
+              font-size: 1.3rem;
+              width: 90%;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// 600 px max
+@media (max-width: 600px) {
+  .contact-container {
+    padding-top: 3rem;
+    min-height: unset;
+
+    .contact-left {
+      margin-bottom: 0rem;
+      margin-top: 0rem;
+      width: 80%;
+    }
+
+    .contact-right {
+      justify-content: flex-start;
+      width: 100%;
+      margin-top: 0;
+      padding-left: 1.8rem;
+
+      .contact-content {
+        .box {
+          padding: 5rem 2rem;
+
+          .heading {
+            .header {
+              font-size: 2rem;
+              width: 100%;
+            }
+
+            .sub-header {
+              font-size: 1.3rem;
+              width: 100%;
+            }
+          }
+
+          .buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+// MOBILE
+@media (max-width: $sm) {
+  .contact-container {
+    padding-top: 3rem;
+    gap: 3rem;
+
+    .contact-left {
+      margin-bottom: 0rem;
+      margin-top: 0rem;
+      width: 100%;
+    }
+
+    .contact-right {
+      padding-left: 1rem;
+
+      .contact-content {
+        .box {
+          padding: 5rem 1.5rem;
+
+          .heading {
+            .header {
+              font-size: 1.9rem;
+              width: 100%;
+            }
+
+            .sub-header {
+              font-size: 1.2rem;
+              width: 100%;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// SMALL MOBILE
+@media (max-width: $xsm) {
+  .contact-container {
+    padding-top: 3rem;
+
+    .contact-left {
+      margin-bottom: 0rem;
+      margin-top: 0rem;
+      width: 100%;
+    }
+
+    .contact-right {
+      padding-left: 0.5rem;
+    }
+  }
+}

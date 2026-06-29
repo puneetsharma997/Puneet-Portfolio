@@ -1,0 +1,95 @@
+/* ========================================
+   BREAKPOINTS
+======================================== */
+$xsm: 360px;
+$sm: 480px;
+$md: 768px;
+$lg: 1024px;
+$xl: 1280px;
+$xxl: 1536px;
+
+
+/* ========================================
+   FONT FAMILY
+======================================== */
+$fontPrimary: "Gumela", sans-serif;
+
+
+/* ========================================
+   BORDER RADIUS
+======================================== */
+$radiusSm: 12px;
+$radiusMd: 18px;
+$radiusLg: 24px;
+$radiusXl: 32px;
+
+
+/* ========================================
+   TRANSITIONS
+======================================== */
+$transitionPrimary: all 0.35s ease;
+
+
+/* ========================================
+   SHADOWS
+======================================== */
+$shadowPrimary: 0 10px 40px rgba(0, 0, 0, 0.08);
+$shadowGlass: 0 8px 32px rgba(31, 38, 135, 0.12);
+
+
+/* ========================================
+   THEME COLORS
+======================================== */
+$primaryWhiteBg: #fff;
+$primaryBlackBg: #0a0e17;
+$secondaryBlackBg: #0f1420;
+
+$primaryColor: #e91e63;
+$primaryDarkColor: #c2185b;
+$primaryBorderColor: #e91e63;
+$primaryLightColor: #ee4b82;
+
+$tealColor: oklch(77.7% .152 181.912);
+$tealDarkColor: oklch(0.64 0.15 180.12);
+$tealDarkerColor: oklch(45.113% 0.08124 178.589);
+$tealBorderColor: oklch(0.45 0.11 179.23);
+$tealLightColor:rgb(43, 224, 197);
+
+// Text Colors for light mode
+$primaryBlackColor: black;
+$primaryGrayColor: oklch(44.6% .043 257.281);
+$secondaryGrayColor: oklch(55.4% .046 257.417);
+
+// Text Colors for dark mode
+$primaryWhiteColor: #eae5ec;
+$primaryGrayColorForDark: oklch(70.4% .04 256.788);
+$secondaryGrayColorForDark: oklch(55.4% .046 257.417);
+
+$purpleCircularBlurColor: rgb(193, 245, 255);
+$tealCircularBlurColor: rgb(193, 245, 255);
+
+$borderRadius: 0.55rem;
+
+$boxShadowLight: 0 10px 25px rgba(0, 0, 0, 0.2);
+$boxShadowDark: 0 2px 25px rgba(49, 190, 192, 0.1);
+
+$slateColor50: oklch(98.4% .003 247.858);
+$slateColor100: oklch(96.8% .007 247.896);
+$slateColor200: oklch(92.9% .013 255.508);
+$slateColor300: oklch(86.9% .022 252.894);
+$slateColor400: oklch(70.4% .04 256.788);
+$slateColor500: oklch(55.4% .046 257.417);
+$slateColor600: oklch(44.6% .043 257.281);
+$slateColor700: oklch(37.2% .044 257.287);
+$slateColor800: oklch(27.9% .041 260.031);
+$slateColor900: oklch(20.8% .042 265.755);
+
+
+// $grayColor: #788097;
+// $lightGrayColor: #eae5ec;
+// $darkGrayColor: #94a3b8;
+
+// $lightModeBoxShadow: 0px 19px 60px rgb(0 0 0 / 8%);
+// $lightModeOrangeBoxShadow: 0px 20px 24px 1px rgba(251, 161, 40, 0.3);
+
+// $grayColor500: oklch(55.1% .027 264.364);

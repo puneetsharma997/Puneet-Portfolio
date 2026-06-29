@@ -1,0 +1,198 @@
+// about.scss
+@use "../../styles/abstracts/variables" as *;
+
+.about-container {
+  min-height: 100vh;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+
+  .about-particles {
+    width: 100%;
+    height: 100%;
+    opacity: 0.7;
+  }
+
+  // LEFT SECTION
+  .about-left {
+    display: flex;
+    position: relative;
+    flex: 1;
+    justify-content: center;
+    position: relative;
+    min-height: 100%;
+  }
+
+  // RIGHT SECTION
+  .about-right {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+    margin-top: -2.5rem;
+
+    .intro-text {
+      padding-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      row-gap: 1rem;
+
+      .hello-there-word {
+        position: absolute;
+        top: 8.2rem;
+        left: 3.2rem;
+      }
+
+      span {
+        font-size: 1.3rem;
+        font-weight: 500;
+        color: var(--aboutMeTextColor);
+        line-height: 2rem;
+        letter-spacing: 0.02rem;
+        width: 80%;
+      }
+    }
+  }
+}
+
+
+// DARK MODE - Lottie ko bright karo
+[data-theme="dark"] {
+  .about-left {
+    >div {
+      filter: invert(1) hue-rotate(110deg) brightness(0.8);
+    }
+  }
+}
+
+
+// RESPONSIVE ------------------------------------------------
+
+// TABLET + MOBILE
+@media (max-width: $lg) {
+  .about-container {
+    flex-direction: column-reverse;
+    padding-top: 5rem;
+
+    .about-left {
+      margin-top: 3rem;
+      width: 70%;
+    }
+
+    .about-right {
+      width: 100%;
+      margin-top: 0;
+      padding-left: 3.6rem;
+
+      .intro-text {
+        padding-top: 2.6rem;
+
+        .hello-there-word {
+          top: 8.2rem;
+          left: 7rem;
+        }
+      }
+    }
+  }
+}
+
+// TABLET - md
+@media (max-width: 767px) {
+  .about-container {
+    padding-top: 3rem;
+
+    .about-left {
+      margin-bottom: 0rem;
+    }
+
+    .about-right {
+      justify-content: flex-start;
+      width: 100%;
+      margin-top: 0;
+      padding-left: 1.8rem;
+
+      .intro-text {
+        padding-top: 2rem;
+
+        .hello-there-word {
+          top: 7.2rem;
+          left: 5rem;
+        }
+
+        span {
+          width: 85%;
+        }
+      }
+    }
+  }
+}
+
+// MOBILE
+@media (max-width: $sm) {
+  .about-container {
+    padding-top: 3rem;
+    gap: 2rem;
+
+    .about-left {
+      margin-bottom: 0rem;
+      margin-top: 0rem;
+      width: 100%;
+    }
+
+    .about-right {
+      padding-left: 1rem;
+
+      .intro-text {
+        padding-top: 2rem;
+
+        .hello-there-word {
+          top: 5.8rem;
+          left: 4.2rem;
+          font-size: 1rem;
+        }
+
+        span {
+          font-size: 1.05rem;
+          line-height: 1.7rem;
+          width: 90%;
+        }
+      }
+    }
+  }
+}
+
+// SMALL MOBILE
+@media (max-width: $xsm) {
+  .about-container {
+    padding-top: 3rem;
+
+    .about-left {
+      margin-bottom: 0rem;
+      margin-top: 0rem;
+      width: 100%;
+    }
+
+    .about-right {
+      padding-left: 0.5rem;
+
+      .intro-text {
+        padding-top: 1.5rem;
+
+        .hello-there-word {
+          top: 4.5rem;
+          left: 4rem;
+          font-size: 0.95rem;
+        }
+
+        span {
+          font-size: 0.95rem;
+          width: 100%;
+        }
+      }
+    }
+  }
+}

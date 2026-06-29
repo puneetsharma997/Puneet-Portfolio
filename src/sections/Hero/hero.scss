@@ -1,0 +1,444 @@
+// hero.scss
+@use "../../styles/abstracts/variables" as *;
+
+// ANIMATIONS
+@keyframes typing-erase {
+  0% {
+    width: 0;
+  }
+
+  80% {
+    width: 100%;
+  }
+
+  90%,
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes blink-caret {
+
+  from,
+  to {
+    border-color: transparent;
+  }
+
+  50% {
+    border-color: var(--primaryTextColor);
+  }
+}
+
+@keyframes wave-animation {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  10% {
+    transform: rotate(14deg);
+  }
+
+  20% {
+    transform: rotate(-8deg);
+  }
+
+  30% {
+    transform: rotate(14deg);
+  }
+
+  40% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(10deg);
+  }
+
+  60% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+// HERO CONTAINER
+.hero-container {
+  min-height: 100vh;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+
+  // HERO LEFT SECTION
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: center;
+    gap: 1rem;
+    padding-left: 3.6rem;
+    position: relative;
+    margin-bottom: 6rem;
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+
+      .greeting {
+        color: var(--secondaryTextColor);
+        font-weight: 700;
+        font-size: 4rem;
+        line-height: 1.2;
+
+        .wave-emoji {
+          font-size: 4rem;
+          cursor: pointer;
+          animation: wave-animation 2.3s infinite;
+          transform-origin: 70% 70%;
+          display: inline-block;
+        }
+      }
+
+      .typewriter-name {
+        margin-top: -0.5rem;
+
+        .name-text {
+          display: flex;
+          height: 100%;
+          color: var(--primaryTextColor);
+          font-weight: 700;
+          font-size: 5rem;
+          overflow: hidden;
+          border-right: 0.3rem solid var(--primaryTextColor);
+          white-space: nowrap;
+          max-width: max-content;
+          animation:
+            typing-erase 5s steps(40, end) infinite,
+            blink-caret 0.7s step-end infinite;
+        }
+      }
+
+      .designation {
+        font-weight: 500;
+        font-size: 1.5rem;
+        color: var(--primaryGrayColor);
+        margin-top: 0.5rem;
+      }
+    }
+
+    .cta-wrapper {
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+
+      .cv-download-link {
+        display: inline-block;
+        text-decoration: none;
+        width: 9rem;
+      }
+    }
+  }
+
+  // HERO RIGHT SECTION
+  .hero-right {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100%;
+
+    .character-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      .vector-orange {
+        position: absolute;
+        top: 48%;
+        left: 45%;
+        transform: translate(-50%, -50%) scale(0.75);
+        z-index: 1;
+        filter: drop-shadow(3.2px 0.1px 6px #767783);
+        width: 100%;
+        height: 100%;
+
+        .vector-shape {
+          fill: var(--buttonBg);
+          transition: fill 0.3s ease, stroke 0.3s ease, opacity 0.3s ease;
+        }
+      }
+
+      .character-img {
+        position: relative;
+        z-index: 2;
+        left: -10%;
+        max-width: 100%;
+        height: auto;
+        transform: scale(1.05);
+        filter: drop-shadow(3.2px 0.1px 6px #767783);
+      }
+    }
+  }
+}
+
+[data-theme="dark"] {
+  .hero-container {
+    .hero-right {
+      .character-wrapper {
+        .vector-orange {
+          .vector-shape {
+            // Dark mode mein faded transparent fill + teal outline
+            fill: color-mix(in srgb, var(--primaryTextColor) 8%, transparent);
+            stroke: var(--primaryTextColor);
+            stroke-width: 1.5;
+            opacity: 0.4;
+          }
+        }
+
+        .character-img {
+          filter: drop-shadow(3.2px 0.1px 10px rgba(34, 211, 238, 0.35));
+        }
+      }
+    }
+  }
+}
+
+
+
+// RESPONSIVE ------------------------------------------------
+
+// TABLET + MOBILE
+@media (max-width: $lg) {
+  .hero-container {
+    flex-direction: column;
+    padding-top: 4rem;
+
+    .hero-left {
+      width: 100%;
+      margin-bottom: 2rem;
+
+      .hero-left-blur {
+        display: none
+      }
+    }
+
+    .hero-right {
+      width: 100%;
+
+      .blur-container {
+        .hero-blur1 {
+          left: 80% !important;
+        }
+      }
+
+      .character-wrapper {
+        .vector-orange {
+          transform: translate(-42%, -50%) scale(0.65);
+        }
+
+        .character-img {
+          transform: scale(0.95);
+          left: 0;
+        }
+      }
+    }
+  }
+}
+
+// TABLET - md
+@media (max-width: 767px) {
+  .hero-container {
+    padding-top: 3rem;
+
+    .hero-left {
+      padding-left: 1.8rem;
+      justify-content: flex-start;
+      margin-bottom: 0rem;
+
+      .hero-content {
+        .greeting {
+          font-size: 2.6rem;
+
+          .wave-emoji {
+            font-size: 2.5rem;
+          }
+        }
+
+        .typewriter-name {
+          .name-text {
+            font-size: 3.5rem;
+          }
+        }
+
+        .designation {
+          font-size: 1.3rem;
+        }
+      }
+    }
+
+    .hero-right {
+      width: 100%;
+
+      .character-wrapper {
+        .vector-orange {
+          transform: translate(-42%, -50%) scale(0.6);
+        }
+
+        .character-img {
+          transform: scale(0.85);
+        }
+      }
+    }
+  }
+}
+
+// MOBILE
+@media (max-width: $sm) {
+  .hero-container {
+    padding-top: 3rem;
+    justify-content: flex-start;
+    margin-bottom: 0rem;
+    gap: 5rem;
+
+    .hero-left {
+      padding-left: 1rem;
+      flex: 0;
+
+      .hero-content {
+        .greeting {
+          font-size: 2.2rem;
+
+          .wave-emoji {
+            font-size: 2rem;
+          }
+        }
+
+        .typewriter-name {
+          .name-text {
+            font-size: 2.8rem;
+          }
+        }
+
+        .designation {
+          font-size: 1.15rem;
+        }
+      }
+
+      .cta-wrapper {
+        gap: 2rem;
+        flex-direction: column;
+        align-items: flex-start;
+
+        .cv-download-link {
+          max-width: 9rem;
+
+          .resume-btn {
+            width: 10rem !important;
+            height: 2.4rem !important;
+
+            span {
+              font-size: 0.95rem !important;
+            }
+          }
+        }
+
+        .get-in-touch {
+          padding-left: 1rem;
+          p {
+            font-size: 1.1rem !important;
+          }
+        }
+      }
+    }
+
+    .hero-right {
+      flex: 0;
+      .character-wrapper {
+        .vector-orange {
+          transform: translate(-42%, -50%) scale(0.6);
+        }
+
+        .character-img {
+          transform: scale(0.85);
+        }
+      }
+    }
+  }
+}
+
+// SMALL MOBILE
+@media (max-width: $xsm) {
+  .hero-container {
+    padding-top: 3rem;
+    justify-content: flex-start;
+    margin-bottom: 0rem;
+
+    .hero-left {
+      max-height: 30vh;
+
+      .hero-content {
+        .greeting {
+          font-size: 1.8rem;
+
+          .wave-emoji {
+            font-size: 1.7rem;
+          }
+        }
+
+        .typewriter-name {
+          .name-text {
+            font-size: 2.4rem;
+          }
+        }
+
+        .designation {
+          font-size: 0.9rem;
+        }
+      }
+
+      .cta-wrapper {
+        gap: 1.5rem;
+
+        .cv-download-link {
+          max-width: 8rem;
+
+          .resume-btn {
+            width: 7rem !important;
+            height: 2.3rem !important;
+
+            span {
+              font-size: 0.75rem !important;
+            }
+          }
+        }
+
+        .get-in-touch {
+          padding-left: 0rem;
+          p {
+            font-size: 0.9rem !important;
+          }
+        }
+      }
+    }
+
+    .hero-right {
+      .character-wrapper {
+        .vector-orange {
+          transform: translate(-42%, -50%) scale(0.6);
+        }
+
+        .character-img {
+          transform: scale(0.8);
+        }
+      }
+    }
+  }
+}

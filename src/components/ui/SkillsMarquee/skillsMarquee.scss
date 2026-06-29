@@ -1,0 +1,9 @@
+.skills-marquee-list {
+  display: flex;
+  gap: 2rem;
+  position: relative;
+
+  .skill-block:first-of-type {
+    margin-left: 2rem;
+  }
+}

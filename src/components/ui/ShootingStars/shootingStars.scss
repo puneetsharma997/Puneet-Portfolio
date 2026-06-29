@@ -1,0 +1,60 @@
+// Shooting Stars Overlay
+.shooting-stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+// Single Star
+.shooting-star {
+  --star-size: 2px;
+  --tail-length: 55px;
+  --travel-distance: 900px;
+  --angle: 45deg;
+  position: absolute;
+  width: var(--star-size);
+  height: var(--star-size);
+  border-radius: 999px;
+  background: var(--starColor);
+  box-shadow: 0 0 3px var(--starColor);
+  animation: shooting-star linear infinite;
+  will-change: transform, opacity;
+  opacity: 0;
+}
+
+// Tail
+.shooting-star::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 50%;
+  transform: translateY(-50%);
+  width: var(--tail-length);
+  height: 1px;
+  border-radius: 999px;
+  background: linear-gradient(to left, var(--starColor), transparent);
+  opacity: 0.6;
+}
+
+// Animation
+@keyframes shooting-star {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(0);
+  }
+
+  15% {
+    opacity: 0.8;
+  }
+
+  80% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(var(--travel-distance));
+  }
+}

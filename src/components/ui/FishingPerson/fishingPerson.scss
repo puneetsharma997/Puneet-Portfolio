@@ -1,0 +1,149 @@
+@use "../../../styles/abstracts/variables" as *;
+
+.fishing-person {
+  position: absolute;
+  bottom: 0.7%;
+  left: 40%;
+  width: 15rem;
+  height: 15rem;
+  z-index: 10;
+  cursor: pointer;
+
+  .joke-bubble {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    background: var(--fishBgColor);
+    color: var(--fishTextColor);
+    border: 1px solid var(--fishBorderColor);
+    padding: 0.6rem 0.8rem;
+    border-radius: 0.6rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.04rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.15);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 20;
+
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0;
+      border-style: solid;
+      border-color: var(--fishBorderColor) transparent transparent transparent;
+    }
+
+    &.show {
+      opacity: 1;
+      top: -21px;
+      transform: translateX(-50%) scale(1);
+    }
+  }
+}
+
+// DARK MODE - Lottie ko bright karo
+[data-theme="dark"] {
+  .fishing-person {
+    >.lottie-fishing {
+      filter: invert(1) hue-rotate(110deg) brightness(0.8);
+    }
+  }
+}
+
+// RESPONSIVE ------------------------------------------------
+
+// TABLET + MOBILE
+@media (max-width: $lg) {
+  .fishing-person {
+    bottom: 0.8%;
+    left: 34%;
+
+    .joke-bubble {
+      font-size: 0.85rem;
+    }
+  }
+}
+
+// TABLET - md
+@media (max-width: 767px) {
+  .fishing-person {
+    bottom: 0.8%;
+    left: 28%;
+  }
+}
+
+// 600 px max
+@media (max-width: 600px) {
+  .fishing-person {
+    bottom: 1.3%;
+    left: 21%;
+    width: 12rem;
+    height: 12rem;
+
+    .joke-bubble {
+      font-size: 0.8rem;
+      left: 70%;
+    }
+  }
+}
+
+// MOBILE
+@media (max-width: $sm) {
+  .fishing-person {
+    bottom: 1.2%;
+    left: 15%;
+    width: 10rem;
+    height: 10rem;
+
+    .joke-bubble {
+      font-size: 0.75rem;
+      white-space: normal;
+      width: max-content;
+      max-width: 260px;
+      min-width: 200px;
+      text-align: center;
+      left: 75%;
+      top: auto;
+      bottom: 85%;
+
+      &.show {
+        top: auto;
+        bottom: 92%;
+        transform: translateX(-50%) scale(1);
+      }
+    }
+  }
+}
+
+// SMALL MOBILE
+@media (max-width: $xsm) {
+  .fishing-person {
+    bottom: 1.2%;
+    left: 11%;
+
+    .joke-bubble {
+      font-size: 0.7rem;
+      white-space: normal;
+      width: max-content;
+      max-width: 180px;
+      min-width: 100px;
+      text-align: center;
+      left: 60%;
+      top: auto;
+      bottom: 85%;
+
+      &.show {
+        top: auto;
+        bottom: 92%;
+        transform: translateX(-50%) scale(1);
+      }
+    }
+  }
+}

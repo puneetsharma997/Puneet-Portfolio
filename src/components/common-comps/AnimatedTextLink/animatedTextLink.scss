@@ -1,0 +1,58 @@
+.animatedTextLink {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+  cursor: pointer;
+  text-decoration: none;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  line-height: 1.2;
+
+  &::before {
+    content: attr(data-text);
+    visibility: hidden;
+    display: block;
+    font-size: var(--font-size);
+    font-weight: var(--font-weight);
+    white-space: nowrap;
+  }
+
+  .textFace {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    font-size: var(--font-size);
+    font-weight: var(--font-weight);
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition: transform .3s cubic-bezier(.76, 0, .24, 1);
+  }
+
+  .textFaceFront {
+    color: var(--secondaryTextColor);
+    transform:
+      rotateX(0deg) translateZ(var(--cube-depth));
+  }
+
+  .textFaceBack {
+    color: var(--primaryTextColor);
+    transform:
+      rotateX(-90deg) translateZ(var(--cube-depth));
+  }
+
+  &:hover {
+    .textFaceFront {
+      transform:
+        rotateX(90deg) translateZ(var(--cube-depth));
+    }
+
+    .textFaceBack {
+      transform:
+        rotateX(0deg) translateZ(var(--cube-depth));
+    }
+  }
+}

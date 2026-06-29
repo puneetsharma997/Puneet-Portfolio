@@ -1,0 +1,342 @@
+// src/components/ui/SkillsPlayground/skillsPlayground.scss
+@use "../../../styles/abstracts/variables" as *;
+
+.skills-playground-wrapper {
+  position: relative;
+  width: 90%;
+  height: 550px;
+  overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: var(--skillContainerBoxShadow);
+
+  .skills-playground-particles {
+    height: 100%;
+    width: 100%;
+    opacity: 0.4;
+    z-index: 3;
+  }
+
+  // Slingshot css ==================================
+  .elastic-svg {
+    position: absolute;
+    top: 0%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+
+    .elastic-line {
+      stroke: var(--slingshotThreadColor);
+      stroke-width: 3.5px;
+      stroke-linecap: round;
+      fill: none;
+    }
+  }
+
+  // Stone css ==================================
+  .stone {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3.6rem;
+    height: 3.6rem;
+    border-radius: 50%;
+    z-index: 6;
+    pointer-events: none;
+    will-change: transform;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: transparent;
+    filter: drop-shadow(3.2px 0.1px 6px #767783);
+  }
+
+  // Reset Button ==================================
+  .reset-btn {
+    position: absolute;
+    left: 4%;
+    top: 4%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    pointer-events: auto;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background: color-mix(in srgb,
+        var(--primaryTextColor) 14%,
+        transparent);
+    background: transparent;
+    border: 1px solid var(--primaryBorderColor);
+    color: var(--primaryTextColor);
+    font-size: 0.88rem;
+    font-weight: 600;
+    z-index: 6;
+    width: max-content;
+  }
+
+  .guide-cloud-wrapper {
+    position: absolute;
+    top: 24%;
+    left: 4%;
+    z-index: 1;
+    pointer-events: none;
+    filter: var(--cloudDropShadow);
+    animation: floatCloud 6s ease-in-out infinite;
+
+    .guide-cloud {
+      position: relative;
+      background: var(--cloudColor);
+      width: 280px;
+      height: 90px;
+      border-radius: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: -30px;
+        left: 45px;
+        width: 80px;
+        height: 80px;
+        background: var(--cloudColor);
+        border-radius: 50%;
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        top: -50px;
+        right: 45px;
+        width: 100px;
+        height: 100px;
+        background: var(--cloudColor);
+        border-radius: 50%;
+      }
+
+      .guide-text-content {
+        position: relative;
+        z-index: 1;
+        color: var(--guideTextColor);
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-align: center;
+        letter-spacing: 0.5px;
+        line-height: 1.5rem;
+      }
+    }
+  }
+
+  // Upar-neeche aur aage-pichhe tairne ka (Floating) Animation
+  @keyframes floatCloud {
+    0% {
+      transform: translate(0px, 0px);
+    }
+
+    25% {
+      transform: translate(20px, -10px); // Hawa se right aur thoda upar gaya
+    }
+
+    50% {
+      transform: translate(5px, -20px); // Center ki taraf wapas aaya aur sabse upar gaya
+    }
+
+    75% {
+      transform: translate(-15px, -8px); // Hawa se left ki taraf drift hua
+    }
+
+    100% {
+      transform: translate(0px, 0px); // Aaram se wapas original jagah par
+    }
+  }
+
+
+
+  // structure props css ==================================
+  .structure-prop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    pointer-events: none;
+    will-change: transform;
+    border-radius: 4px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .prop-wood {
+    background: repeating-linear-gradient(10deg, #8b5a2b, #8b5a2b 10px, #a06a38 10px, #a06a38 20px);
+    border: 1px solid #5c3a21;
+    z-index: 9;
+    font-size: 1rem;
+  }
+
+  // piggy css ==================================
+  .piggy-prop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    pointer-events: none;
+    will-change: transform;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: transparent;
+    filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.3));
+  }
+
+  // balloon css ==================================
+  .balloon-burst {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 77, 77, 0) 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 5;
+    animation: blast 0.3s ease-out forwards;
+  }
+
+  .balloon-prop {
+    position: absolute;
+    width: 50px;
+    height: 60px;
+    background: var(--balloonColor);
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    box-shadow: inset -2px -5px 20px rgba(0, 0, 0, 0.3);
+    transform: translate(-50%, -100%);
+    pointer-events: none;
+    z-index: 4;
+
+    &.popped {
+      animation: fallDown 1.2s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
+      background: var(--balloonColor);
+      width: 25px;
+      height: 70px;
+      box-shadow: inset 2px 4px 6px rgba(0, 0, 0, 0.4);
+      border-radius: 1rem;
+
+      // Ye polygon usko ekdum fate hue zig-zag rubber jaisa shape dega
+      clip-path: polygon(25% 0%, 75% 15%, 100% 40%, 65% 55%, 90% 80%, 45% 100%, 15% 85%, 35% 60%, 0% 45%, 15% 20%);
+
+      &::before,
+      &::after {
+        display: none;
+      }
+    }
+
+    // Shine
+    &::before {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 10px;
+      width: 14px;
+      height: 24px;
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 50%;
+      transform: rotate(25deg);
+      filter: blur(3px);
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 6px;
+      background: var(--balloonColor);
+    }
+  }
+
+  .balloon-rope {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: var(--slingshotThreadColor);
+    transform-origin: 0 50%;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+}
+
+@keyframes blast {
+  0% {
+    transform: translate(-50%, -100%) scale(0.5);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(-50%, -100%) scale(2.5);
+    opacity: 0;
+  }
+}
+
+// Screen ke neeche jaakar gayab
+@keyframes fallDown {
+  0% {
+    transform: translate(-50%, -100%) scale(1) rotate(0deg);
+  }
+
+  15% {
+    transform: translate(-50%, -130%) scale(0.8) rotate(45deg);
+  }
+
+  100% {
+    transform: translate(-50%, 450px) scale(0.6) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+
+// DARK MODE ==================================
+[data-theme="dark"] {
+  .skills-playground-wrapper {
+    .skills-playground-particles {
+      opacity: 0.2;
+    }
+
+    .stone {
+      filter: drop-shadow(3.2px 0.05px 10px rgba(34, 211, 238, 0.35));
+    }
+
+    .piggy-prop {
+      filter: drop-shadow(3.2px 0.05px 10px rgba(34, 211, 238, 0.35));
+    }
+  }
+}
+
+
+// RESPONSIVE ------------------------------------------------
+
+// TABLET + MOBILE
+@media (max-width: $lg) {
+  .skills-playground-wrapper {
+    width: 97%;
+    height: 650px;
+
+    .reset-btn {
+      left: 50%;
+    }
+  }
+}

@@ -1,0 +1,205 @@
+@use "./variables" as *;
+
+:root {
+
+  // COMMON
+  --lightPrimaryBg: #{$primaryWhiteBg};
+  --darkPrimaryBg: #{$primaryBlackBg};
+
+  // LIGHT THEME
+  --navbarBg: rgba(255, 255, 255, 0.72);
+  --navbarShadow: 0 1.2rem 3.2rem rgba(164, 164, 164, 0.10);
+
+  --primaryBg: #{$primaryWhiteBg};
+  --secondaryBg: #{$primaryWhiteBg};
+
+  --primaryTextColor: #{$primaryColor};
+  --primaryTextHoverColor: #{$primaryDarkColor};
+  --primaryBorderColor: #{$primaryBorderColor};
+
+  --secondaryTextColor: #{$primaryBlackColor};
+  --primaryGrayColor: #{$primaryGrayColor};
+  --secondaryGrayColor: #{$secondaryGrayColor};
+
+  --purpleCircularBlurColor: #{$purpleCircularBlurColor};
+  --tealCircularBlurColor: #{$tealCircularBlurColor};
+
+  // CUSTOM BUTTON
+  --buttonBg: #{$primaryColor};
+  --buttonHoverBg: #{$primaryLightColor};
+  --buttonText: #{$primaryWhiteBg};
+  --buttonBorder: #{$primaryColor};
+  --buttonShadow: 0 12px 20px -8px rgba(233, 30, 99, 0.35);
+
+  // MOBILE MENU ITEM COLORS
+  --primaryMBg: #{$primaryColor};
+  --primaryMTextColor: #{$primaryWhiteBg};
+
+  // DIVIDER LINE COLOR
+  --dividerColor: #{$primaryLightColor};
+
+  // ABOUT ME INTRO TEXT
+  --aboutMeTextColor: #{$slateColor700};
+
+  // ANIMATED CURSOR COLOR
+  --cursorColor: #{$primaryColor};
+
+  // SCROLLBAR COLOR
+  --scrollbarBg: #{$slateColor50};
+  --scrollbarThumb: #{$primaryColor};
+  --scrollbarThumbHover: #{$primaryDarkColor};
+
+  // PRELOADER SCREEN OVERLAY COLORS
+  --preloaderBg: #{$primaryColor};
+  --preloaderTextColor: #{$primaryWhiteBg};
+
+  // PROJECTS COLOR
+  --titleColor: #{$primaryColor};
+  --descColor: #{$primaryGrayColor};
+  --iconsColor: #{$slateColor800};
+  --imgBoxShadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+
+  // SKILLS COLORS
+  --slingshotThreadColor: #{$primaryColor};
+  --skillContainerBoxShadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+  --blocksBgColor: #{$primaryColor};
+  --blocksBorderColor: transparent;
+  --blocksDragColor: #{$primaryDarkColor};
+  --blocksShadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  --blocksLightBgColor: #{$primaryLightColor};
+  --blocksImgBgColor: #{$primaryWhiteBg};
+  --blocksImgShadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  --blocksDragImgColor: #{$primaryWhiteBg};
+  --balloonColor: #d11a4b;
+  --guideTextColor: #d11a4b;
+  --cloudColor: #{$primaryWhiteBg};
+  --cloudDropShadow: drop-shadow(3px 5px 8px rgba(0, 0, 0, 0.12));
+
+  // EXPERIENCE COLOR
+  --companyNameColor: #{$slateColor700};
+  --descriptionColor: #{$primaryGrayColor};
+
+  // CONTACT ME COLOR
+  --contactHeader: #{$slateColor700};
+  --contactSubHeader: #{$slateColor600};
+  --contactGithubColor: #{$primaryBlackBg};
+
+  // SHOOTING STARS COLOR
+  --starColor: #{$primaryColor};
+  --starGlowColor: #{$primaryDarkColor};
+  --starOuterGlowColor: #{$primaryBorderColor};
+
+  // FISHING PERSON COLORS
+  --fishBgColor: #{$primaryWhiteBg};
+  --fishTextColor: #{$slateColor700};
+  --fishBorderColor: #{$primaryWhiteBg};
+
+  // FOOTER COLORS
+  --footerBg: #{$primaryColor};
+  --footerTextColor: #{$primaryWhiteBg};
+  --footerBorderColor: #{$primaryColor};
+
+  --boxShadow: #{$boxShadowLight};
+  --borderColor: transparent;
+  --contactBorderColor: transparent;
+}
+
+
+[data-theme="dark"] {
+  // DARK THEME
+  --navbarBg: rgba(15, 20, 32, 0.78);
+  --navbarShadow: 0 0 30px rgba(45, 212, 191, 0.08);
+
+  --primaryBg: #{$primaryBlackBg};
+  --secondaryBg: #{$secondaryBlackBg};
+
+  --primaryTextColor: #{$tealColor};
+  --primaryTextHoverColor: #{$tealDarkColor};
+  --primaryBorderColor: #{$tealBorderColor};
+
+  --secondaryTextColor: #{$primaryWhiteColor};
+  --primaryGrayColor: #{$primaryGrayColorForDark};
+  --secondaryGrayColor: #{$secondaryGrayColorForDark};
+
+  --purpleCircularBlurColor: #{$purpleCircularBlurColor};
+  --tealCircularBlurColor: #{$tealCircularBlurColor};
+
+  // CUSTOM BUTTON
+  --buttonBg: color-mix(in srgb, var(--primaryTextColor) 10%, transparent);
+  --buttonHoverBg: color-mix(in srgb, var(--primaryTextColor) 16%, transparent);
+  --buttonText: #{$tealColor};
+  --buttonBorder: #{$tealBorderColor};
+  --buttonShadow: none;
+
+  // MOBILE MENU ITEM COLORS
+  --primaryMBg: rgba(8, 12, 20, 1);
+  --primaryMTextColor: #{$tealColor};
+
+  // DIVIDER LINE COLOR
+  --dividerColor: #{$tealDarkColor};
+
+  // ABOUT ME INTRO TEXT
+  --aboutMeTextColor: #{$slateColor400};
+
+  // ANIMATED CURSOR COLOR
+  --cursorColor: #{$tealColor};
+
+  // SCROLLBAR COLOR
+  --scrollbarBg: #{$primaryBlackBg};
+  --scrollbarThumb: #{$tealColor};
+  --scrollbarThumbHover: #{$tealDarkColor};
+
+  // PRELOADER SCREEN OVERLAY COLORS
+  --preloaderBg: rgba(8, 12, 20, 1);
+  --preloaderTextColor: #{$tealColor};
+
+  // PROJECTS COLOR
+  --titleColor: #{$tealColor};
+  --descColor: #{$slateColor300};
+  --iconsColor: #{$slateColor200};
+  --imgBoxShadow: rgba(49, 190, 192, 0.1) 0px 1px 3px 0px, rgba(49, 190, 192, 0.1) 0px 0px 0px 1px;
+
+  // SKILLS COLORS
+  --slingshotThreadColor: #{$tealColor};
+  --skillContainerBoxShadow: oklch(77.7% 0.152 181.912 / 0.12) 0px 4px 12px;
+  --blocksBgColor: color-mix(in srgb, var(--primaryTextColor) 10%, transparent);
+  --blocksBorderColor: #{$tealBorderColor};
+  --blocksDragColor: #{$tealDarkerColor};
+  --blocksShadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  --blocksLightBgColor: #{$tealLightColor};
+  --blocksImgBgColor: transparent;
+  --blocksImgShadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  --blocksDragImgColor: transparent;
+  --balloonColor: #{$tealDarkerColor};
+  --guideTextColor: #{$primaryWhiteBg};
+  --cloudColor: #{$tealDarkerColor};
+  --cloudDropShadow: drop-shadow(3.2px 0.1px 10px rgba(34, 211, 238, 0.35));
+
+  // EXPERIENCE COLOR
+  --companyNameColor: #{$slateColor400};
+  --descriptionColor: #{$slateColor300};
+
+  // CONTACT ME COLOR
+  --contactHeader: #{$slateColor200};
+  --contactSubHeader: #{$slateColor400};
+  --contactGithubColor: #{$tealColor};
+
+  // SHOOTING STARS COLOR
+  --starColor: #{$tealColor};
+  --starGlowColor: #{$tealDarkColor};
+  --starOuterGlowColor: #{$tealBorderColor};
+
+  // FISHING PERSON COLORS
+  --fishBgColor: color-mix(in srgb, var(--primaryTextColor) 10%, transparent);
+  --fishTextColor: #{$tealColor};
+  --fishBorderColor: #{$tealBorderColor};
+
+  // FOOTER COLORS
+  --footerBg: #{$secondaryBlackBg};
+  --footerTextColor: #{$tealColor};
+  --footerBorderColor: #{$tealBorderColor};
+
+  --boxShadow: #{$boxShadowDark};
+  --borderColor: #{$tealBorderColor};
+  --contactBorderColor: #{$tealBorderColor};
+}

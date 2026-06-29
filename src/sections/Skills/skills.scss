@@ -1,0 +1,95 @@
+// skills.scss
+@use "../../styles/abstracts/variables" as *;
+
+.skills-container {
+  min-height: 100vh;
+  position: relative;
+  z-index: 10;
+  display: flex;
+
+  // SKILLS CONTENT
+  .skills-content {
+    margin-top: 3rem;
+    padding-left: 3.6rem;
+    width: 100%;
+    margin-bottom: 6rem;
+
+    .content-playground {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      height: 550px;
+      margin-top: 2rem;
+    }
+
+    .content-marquee {
+      margin-top: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+  }
+
+}
+
+
+// RESPONSIVE ------------------------------------------------
+
+// TABLET + MOBILE
+@media (max-width: $lg) {
+  .skills-container {
+
+    .skills-content {
+      padding-left: 3.6rem;
+      margin-bottom: 3rem;
+
+      .content-playground {
+        width: 100%;
+        display: flex;
+        justify-content: flex-start;
+        height: 650px;
+        margin-top: 2rem;
+      }
+    }
+  }
+}
+
+// TABLET - md
+@media (max-width: 767px) {
+  .skills-container {
+
+    .skills-content {
+      padding-left: 1.8rem;
+    }
+  }
+}
+
+// 600 px max
+@media (max-width: 600px) {
+  .skills-container {
+
+    .skills-content {
+      padding-left: 1.8rem;
+    }
+  }
+}
+
+// MOBILE
+@media (max-width: $sm) {
+  .skills-container {
+
+    .skills-content {
+      padding-left: 1rem;
+    }
+  }
+}
+
+// SMALL MOBILE
+@media (max-width: $xsm) {
+  .skills-container {
+
+    .skills-content {
+      padding-left: 1rem;
+    }
+  }
+}

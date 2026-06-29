@@ -1,0 +1,47 @@
+@use "../../../styles/abstracts/variables" as *;
+
+// DIVIDER LINE WRAPPER
+.divider-line-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% - 4rem);
+  margin: 1rem auto 3rem auto;
+  height: 150px; /* Gives the line enough room to bounce up and down */
+  overflow: visible;
+
+  // INVISIBLE HIT-BOX
+  .hit-box {
+    position: absolute;
+    top: 30%; /* Limits the hover area to the center */
+    left: 0;
+    width: 100%;
+    height: 40%; /* Only trigger when mouse is near the actual line */
+    z-index: 9;
+    cursor: pointer;
+  }
+
+  // SVG LINE
+  .svg-divider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+
+    path {
+      stroke-width: 1px;
+    }
+  }
+}
+
+// RESPONSIVE ------------------------------------
+
+// TABLET + MOBILE
+@media (max-width: $lg) {
+  .divider-line-wrapper {
+    display: none;
+  }
+}

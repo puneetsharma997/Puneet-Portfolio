@@ -1,0 +1,190 @@
+@use "../../../styles/abstracts/variables" as *;
+
+//  MOBILE MENU
+.mobile-menu {
+  display: none;
+}
+
+//  TABLET + MOBILE
+@media (max-width: $lg) {
+  .mobile-menu {
+    display: block;
+
+    //  HAMBURGER
+    .mobile-menu-trigger {
+      position: relative;
+      z-index: 1201;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      // Default hamburger color (when menu is CLOSED)
+      .hamburger-react {
+        color: var(--secondaryTextColor) !important;
+      }
+    }
+
+    // When menu is OPEN - change hamburger color
+    &.mobile-menu-open {
+      .mobile-menu-trigger {
+        .hamburger-react {
+          color: var(--primaryMTextColor) !important;
+        }
+      }
+    }
+
+    //  OVERLAY
+    .mobile-menu-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primaryMBg);
+      min-height: 100vh;
+      width: 100vw;
+      visibility: hidden;
+      pointer-events: none;
+      // opacity: 0;
+      // transition: all 0.35s ease;
+
+      .themeToggle {
+        color: var(--primaryMTextColor);
+      }
+
+      // Contact Button - LIGHT MODE ONLY (default)
+      .mobile-menu-actions {
+        .customBtn {
+          background: white;
+          color: var(--primaryMBg); // pink/red in light mode
+          border: 2px solid var(--primaryMBg);
+          font-weight: 600;
+
+          &:hover {
+            background: transparent;
+            color: white;
+          }
+        }
+      }
+    }
+
+    .mobile-menu-overlay-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: all;
+    }
+
+    //  CONTENT
+    .mobile-menu-content {
+      width: min(90%, 650px);
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      gap: 3rem;
+      text-align: center;
+    }
+
+    //  LOGO
+    .mobile-menu-logo {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      user-select: none;
+      color: var(--primaryMTextColor);
+    }
+
+    //  LINKS
+    .mobile-menu-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      color: var(--primaryMTextColor);
+
+      .mobile-menu-link {
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+    }
+
+    //  ACTIONS
+    .mobile-menu-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+  }
+}
+
+// DARK MODE - Reset button to default styling
+[data-theme="dark"] {
+  @media (max-width: $lg) {
+    .mobile-menu {
+      .mobile-menu-overlay {
+        .mobile-menu-actions {
+          .customBtn {
+            // Dark mode me default CSS use karo (from customButton.scss)
+            // Jo already perfect hai
+            background: var(--buttonBg);
+            color: var(--buttonText);
+            border: 1px solid var(--buttonBorder);
+
+            &:hover {
+              background: var(--buttonHoverBg);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+//  TABLET
+@media (max-width: $md) {
+
+  .mobile-menu {
+    .mobile-menu-content {
+      gap: 4rem;
+    }
+
+    .mobile-menu-logo {
+      font-size: 1.8rem;
+    }
+
+    .mobile-menu-links {
+      gap: 1.7rem;
+    }
+
+    .mobile-menu-link {
+      font-size: 1.8rem;
+    }
+  }
+}
+
+//  MOBILE
+@media (max-width: $sm) {
+
+  .mobile-menu {
+    .mobile-menu-content {
+      width: 92%;
+      gap: 4rem;
+    }
+
+    .mobile-menu-logo {
+      font-size: 1.8rem;
+    }
+
+    .mobile-menu-links {
+      gap: 1.4rem;
+    }
+
+    .mobile-menu-actions {
+      gap: 1.2rem;
+    }
+  }
+}

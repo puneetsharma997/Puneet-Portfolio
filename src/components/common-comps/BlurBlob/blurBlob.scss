@@ -1,0 +1,41 @@
+.blur {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(75px);
+  z-index: -9;
+  opacity: 0.9;
+}
+
+
+// LIGHT MODE
+.blur.purple {
+  background: var(--purpleCircularBlurColor);
+}
+
+.blur.teal {
+  background: var(--tealCircularBlurColor);
+}
+
+// DARK MODE
+[data-theme="dark"] {
+  .blur {
+    opacity: 0.2;
+    filter: blur(80px);
+  }
+
+  .blur.purple {
+    background: color-mix(
+      in srgb,
+      var(--purpleCircularBlurColor) 30%,
+      transparent
+    );
+  }
+
+  .blur.teal {
+    background: color-mix(
+      in srgb,
+      var(--tealCircularBlurColor) 30%,
+      transparent
+    );
+  }
+}
