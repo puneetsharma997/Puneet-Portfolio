@@ -19,9 +19,9 @@ function App() {
 
   return (
     <>
-      {/* {!loadingComplete && (
+      {!loadingComplete && (
         <Preloader onComplete={() => setLoadingComplete(true)} />
-      )} */}
+      )}
 
       <div className="app-container">
         <Navbar />
