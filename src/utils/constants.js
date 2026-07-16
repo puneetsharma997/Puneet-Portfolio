@@ -4,6 +4,7 @@ import vectorOrangeSvg from "../assets/images/hero/vectorOrange.svg";
 import chatapp from "../assets/images/projects/chatapp.png";
 import dictionary from "../assets/images/projects/dict.png";
 import emailgenerator from "../assets/images/projects/emailgenerator.png";
+import jsonlab from "../assets/images/projects/jsonlab.png";
 import googledocs from "../assets/images/projects/googledoc.png";
 import signeo from "../assets/images/projects/signeo.png";
 import translator from "../assets/images/projects/translator.png";
@@ -116,6 +117,14 @@ export const introduction = {
 
 // PROJECTS
 export const projects = [
+  {
+    title: "JSON Lab",
+    description: "A browser-based JSON toolkit for formatting, validating, comparing, and converting data. It also generates TypeScript interfaces and Zod schemas, with all processing performed securely in the browser.",
+    tech: ["Next.js", "Zustand", "Ant Design"],
+    image: jsonlab,
+    demo_link: "https://jsonlabonline.netlify.app/",
+    github: 'https://github.com/puneetsharma997/json-lab'
+  },
   {
     title: "AI Email Generator",
     description: "An AI-powered email generation platform built to simplify professional communication. It combines a modern frontend, secure authentication, and efficient state management to generate accurate, context-aware emails in real time.",
