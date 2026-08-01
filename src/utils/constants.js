@@ -318,13 +318,13 @@ export const socialLinks = {
 // EXPERIENCE
 export const experience = [
   {
-    time: "Sept 2025 - Present",
-    companyName: "Freelance",
-    role: "Frontend Engineer",
+    time: "January 2026 - August 2026",
+    companyName: "Spicy Carrot Technologies",
+    role: "Senior Engineer II (Frontend)",
     description: [
-      "Built responsive and modern web applications for clients using React with focus on performance and user experience.",
+      "Developed reusable, scalable, and maintainable UI components using the Tako UI library, reducing code duplication across the application.",
 
-      "Collaborated with clients to translate requirements into scalable UI solutions and reusable component architecture."
+      "Implemented comprehensive unit test cases using React Testing Library and Playwright to improve application reliability, maintainability, and test coverage."
     ],
   },
   {
