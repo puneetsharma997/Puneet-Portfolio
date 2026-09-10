@@ -37,6 +37,7 @@
 
   // DIVIDER LINE COLOR
   --dividerColor: #{$primaryLightColor};
+  --primaryFadedColor: #ee4b8184;
 
   // ABOUT ME INTRO TEXT
   --aboutMeTextColor: #{$slateColor700};
@@ -102,6 +103,13 @@
   --boxShadow: #{$boxShadowLight};
   --borderColor: transparent;
   --contactBorderColor: transparent;
+
+  // AI CHAT COLORS
+  --chatHeaderBg: transparent;
+  --chatBoxShadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+  --chatBorderColor: #ee4b815e;
+  --chatPrimaryLight: #ee4b81cb;
+  --chatInputTextColor: black;
 }
 
 
@@ -137,6 +145,7 @@
 
   // DIVIDER LINE COLOR
   --dividerColor: #{$tealDarkColor};
+  --primaryFadedColor: rgba(43, 224, 197, 0.172);
 
   // ABOUT ME INTRO TEXT
   --aboutMeTextColor: #{$slateColor400};
@@ -202,4 +211,11 @@
   --boxShadow: #{$boxShadowDark};
   --borderColor: #{$tealBorderColor};
   --contactBorderColor: #{$tealBorderColor};
+
+  // AI CHAT COLORS
+  --chatHeaderBg: #{$secondaryBlackBg};
+  --chatBoxShadow: none;
+  --chatBorderColor: rgba(43, 224, 197, 0.172);
+  --chatPrimaryLight: rgba(43, 224, 197, 0.704);
+  --chatInputTextColor: #fff;
 }

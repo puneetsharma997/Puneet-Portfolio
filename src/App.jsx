@@ -12,6 +12,7 @@ import Experience from "./sections/Experience/Experience";
 import Projects from "./sections/Projects/Projects";
 import Skills from "./sections/Skills/Skills";
 import FishingPerson from "./components/ui/FishingPerson/FishingPerson";
+import AIChat from "./components/ui/AIChat/AIChat";
 
 function App() {
 
@@ -29,6 +30,7 @@ function App() {
         <main className="main-container">
           <section id="home" style={{ minHeight: "100vh" }}>
             <Hero />
+            <AIChat />
           </section>
 
           <DividerLine />

@@ -22,3 +22,14 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local Netlify folder
+.netlify
+
+# environment variables
+.env
+.env.*
+!.env.example
+
+# deno.lock file
+deno.lock
