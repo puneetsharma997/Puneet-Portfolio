@@ -7,7 +7,7 @@ import emailgenerator from "../assets/images/projects/emailgenerator.png";
 import jsonlab from "../assets/images/projects/jsonlab.png";
 import googledocs from "../assets/images/projects/googledoc.png";
 import signeo from "../assets/images/projects/signeo.png";
-import translator from "../assets/images/projects/translator.png";
+// import translator from "../assets/images/projects/translator.png";
 import videoformatconverter from "../assets/images/projects/videoformatconverter.png";
 import weather from "../assets/images/projects/weather.png";
 import antdesign from "../assets/images/skills/antdesign.svg";
@@ -149,14 +149,14 @@ export const projects = [
     demo_link: "https://video-format-converter.netlify.app/",
     github: 'https://github.com/puneetsharma997/video-format-converter',
   },
-  {
-    title: "Lumen Translate",
-    description: "A fast, intuitive, and multilingual text translation tool powered by modern frontend architecture and a robust Python backend. Translate text across languages with clarity, speed, and a clean user experience.",
-    tech: ["Solid.js", "Kobalte UI", "Python Fast API"],
-    image: translator,
-    demo_link: "https://lumen-translate.netlify.app/",
-    github: 'https://github.com/puneetsharma997/lumen-translate',
-  },
+  // {
+  //   title: "Lumen Translate",
+  //   description: "A fast, intuitive, and multilingual text translation tool powered by modern frontend architecture and a robust Python backend. Translate text across languages with clarity, speed, and a clean user experience.",
+  //   tech: ["Solid.js", "Kobalte UI", "Python Fast API"],
+  //   image: translator,
+  //   demo_link: "https://lumen-translate.netlify.app/",
+  //   github: 'https://github.com/puneetsharma997/lumen-translate',
+  // },
   {
     title: "Dictionary",
     description: "A modern dictionary application that helps users explore word definitions, and meanings through a clean, responsive, and intuitive interface powered by real-time API integration.",
