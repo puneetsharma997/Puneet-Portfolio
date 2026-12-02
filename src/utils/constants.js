@@ -2,14 +2,14 @@ import glassEmoji from "../assets/images/hero/glassEmoji.png";
 import heroCharacter from "../assets/images/hero/hero.png";
 import vectorOrangeSvg from "../assets/images/hero/vectorOrange.svg";
 import chatapp from "../assets/images/projects/chatapp.png";
-import dictionary from "../assets/images/projects/dict.png";
+// import dictionary from "../assets/images/projects/dict.png";
 import emailgenerator from "../assets/images/projects/emailgenerator.png";
 import jsonlab from "../assets/images/projects/jsonlab.png";
 import googledocs from "../assets/images/projects/googledoc.png";
 import signeo from "../assets/images/projects/signeo.png";
 // import translator from "../assets/images/projects/translator.png";
 import videoformatconverter from "../assets/images/projects/videoformatconverter.png";
-import weather from "../assets/images/projects/weather.png";
+// import weather from "../assets/images/projects/weather.png";
 import antdesign from "../assets/images/skills/antdesign.svg";
 import css from "../assets/images/skills/css.png";
 import eslint from "../assets/images/skills/eslint.png";
@@ -37,6 +37,7 @@ import piggy1 from "../assets/images/angrybirds/piggy1.png";
 import piggy2 from "../assets/images/angrybirds/piggy2.png";
 import piggy3 from "../assets/images/angrybirds/piggy3.png";
 import slingshotImg from "../assets/images/angrybirds/slingshot.png";
+import proxymock from "../assets/images/projects/proxymock.png";
 
 
 // HERO ICONS
@@ -118,6 +119,14 @@ export const introduction = {
 // PROJECTS
 export const projects = [
   {
+    title: "Proxy Mock",
+    description: "A full-stack API mocking platform that accelerates frontend development by simulating realistic backend responses, featuring real-time traffic monitoring via SSE and chaos engineering.",
+    tech: ["React", "TypeScript", "TanStack Query", "Node.js", "MongoDB"],
+    image: proxymock,
+    demo_link: "https://proxymock.netlify.app/",
+    github: 'https://github.com/puneetsharma997/proxymock'
+  },
+  {
     title: "JSON Lab",
     description: "A browser-based JSON toolkit for formatting, validating, comparing, and converting data. It also generates TypeScript interfaces and Zod schemas, with all processing performed securely in the browser.",
     tech: ["Next.js", "Zustand", "Ant Design"],
@@ -157,22 +166,22 @@ export const projects = [
   //   demo_link: "https://lumen-translate.netlify.app/",
   //   github: 'https://github.com/puneetsharma997/lumen-translate',
   // },
-  {
-    title: "Dictionary",
-    description: "A modern dictionary application that helps users explore word definitions, and meanings through a clean, responsive, and intuitive interface powered by real-time API integration.",
-    tech: ["React.js", "Tailwind", "APIs", "Redux"],
-    image: dictionary,
-    demo_link: "https://dictionary-997.netlify.app/",
-    github: 'https://github.com/puneetsharma997/dictionary-app',
-  },
-  {
-    title: "Weather Application",
-    description: "A modern weather application that provides weather updates through API integration. Built with a responsive interface and efficient state management to deliver a fast and seamless user experience.",
-    tech: ["React.js", "APIs", "Redux"],
-    image: weather,
-    demo_link: "https://weather-app-882dc.web.app/",
-    github: 'https://github.com/puneetsharma997/weather-app',
-  },
+  // {
+  //   title: "Dictionary",
+  //   description: "A modern dictionary application that helps users explore word definitions, and meanings through a clean, responsive, and intuitive interface powered by real-time API integration.",
+  //   tech: ["React.js", "Tailwind", "APIs", "Redux"],
+  //   image: dictionary,
+  //   demo_link: "https://dictionary-997.netlify.app/",
+  //   github: 'https://github.com/puneetsharma997/dictionary-app',
+  // },
+  // {
+  //   title: "Weather Application",
+  //   description: "A modern weather application that provides weather updates through API integration. Built with a responsive interface and efficient state management to deliver a fast and seamless user experience.",
+  //   tech: ["React.js", "APIs", "Redux"],
+  //   image: weather,
+  //   demo_link: "https://weather-app-882dc.web.app/",
+  //   github: 'https://github.com/puneetsharma997/weather-app',
+  // },
   {
     title: "Google Docs",
     description: "A real-time collaborative document editor inspired by Google Docs, enabling multiple users to edit, and sync content instantly through live updates and seamless document sharing.",

@@ -47,10 +47,11 @@
 - Mentored and supported two junior interns, conducting code reviews to enhance their skills and productivity.
 
 ## Featured Projects
-- **JSON Lab**: Interactive developer tool built with Next.js, Zustand, and Ant Design.
-- **AI Email Generator**: Web application built with React.js, Ant Design, Zustand, Supabase, and Express.js.
-- **Signeo - Sign PDFs online**: Digital PDF signing tool built with React.js, Sass, Zustand, and RSuite.
-- **Realtime Docs Editor**: Collaborative document editor built with MERN stack and Socket.io.
+- **Proxy Mock**: A full-stack API mocking platform built with React, TypeScript, and Node.js that accelerates frontend development by simulating realistic backend responses with real-time traffic monitoring.
+- **JSON Lab**: A browser-based JSON toolkit built with Next.js and Ant Design for formatting, validating, comparing, and converting data, along with generating TypeScript interfaces and Zod schemas.
+- **AI Email Generator**: An AI-powered platform built with React.js, Express.js, and Supabase that simplifies professional communication by generating accurate, context-aware emails in real time.
+- **Signeo - Sign PDFs online**: A digital PDF signing tool built with React.js and Zustand that leverages pdf-lib to enable seamless viewing, signing, and downloading of documents directly in the browser.
+- **Realtime Docs Editor**: A collaborative document editor built with the MERN stack and Socket.io that enables multiple users to edit and sync text changes in real time.
 
 ## Education & Certifications
 - **Formal Education**: Bachelor in Commerce from Maharaja Ganga Singh University, Bikaner, India (Mar 2017 - Apr 2019).
