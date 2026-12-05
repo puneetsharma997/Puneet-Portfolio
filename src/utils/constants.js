@@ -108,7 +108,7 @@ export const introduction = {
   text: [
     "Hello there, I'm so happy you are here! :)",
 
-    "My name is Puneet, I'm 27 and a self taught frontend engineer based in Bikaner, Rajasthan. I have a strong passion for the technologies related UI and UX.",
+    "My name is Puneet, I'm 28 and a self taught frontend engineer based in Bikaner, Rajasthan. I have a strong passion for the technologies related UI and UX.",
 
     "Outside of my regular activities, I'm into sketching whenever I have some free time. I'm also a huge music lover and enjoy skating for fun.",
 
