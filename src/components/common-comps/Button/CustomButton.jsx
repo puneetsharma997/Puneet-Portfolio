@@ -1,7 +1,6 @@
-import { forwardRef } from "react"; // forwardRef import karna zaroori hai
+import { forwardRef } from "react";
 import "./customButton.scss";
 
-// Component ko forwardRef se wrap kiya hai
 const CustomButton = forwardRef(({
   text,
   icon = null,

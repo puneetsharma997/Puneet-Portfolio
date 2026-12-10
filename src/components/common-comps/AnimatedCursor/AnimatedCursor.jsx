@@ -1,5 +1,3 @@
-// src/components/common-comps/AnimatedCursor/AnimatedCursor.jsx
-
 import ReactAnimatedCursor from "react-animated-cursor";
 
 const AnimatedCursor = () => {

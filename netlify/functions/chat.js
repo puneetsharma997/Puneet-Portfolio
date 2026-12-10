@@ -1,14 +1,10 @@
 /* global process */
 
-import { MongoClient } from "mongodb";
-import { GoogleGenAI } from "@google/genai";
 import Groq from "groq-sdk";
-import { getSystemPrompt } from "./prompt.js";
+import { getSystemPrompt } from "./utils/prompt.js";
+import { executeTool, tools } from "./utils/tools.js";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
-
-let cachedDBClient = null;
 
 // cors headers
 const corsHeaders = {
@@ -17,19 +13,10 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "Content-Type",
 };
 
-// function to reuse mongo db connection
-async function connectToMongo() {
-  if (cachedDBClient) return cachedDBClient;
-
-  const client = new MongoClient(process.env.MONGODB_URI);
-  await client.connect();
-
-  cachedDBClient = client;
-  return client;
-}
-
-// netlify serverless function handler
+// =======================================================================
+// MAIN NETLIFY SERVERLESS FUNCTION HANDLER
 export default async (req) => {
+  // handle CORS preflight request
   if (req.method === "OPTIONS") {
     return new Response(null, {
       status: 204,
@@ -37,6 +24,7 @@ export default async (req) => {
     });
   }
 
+  // allow only POST requests
   if (req.method !== "POST") {
     return new Response(JSON.stringify({ error: "Method not allowed" }), {
       status: 405,
@@ -45,9 +33,9 @@ export default async (req) => {
   }
 
   try {
-    const { message } = await req.json();
+    const { message, history = [] } = await req.json();
 
-    // validate empty message
+    // reject empty or whitespace-only messages
     if (!message || message.trim() === "") {
       return new Response(JSON.stringify({ error: "Message is required" }), {
         status: 400,
@@ -55,87 +43,93 @@ export default async (req) => {
       });
     }
 
-    // generate vector embedding for the message using google gen ai
-    const embeddingResponse = await ai.models.embedContent({
-      model: "gemini-embedding-001",
-      contents: message,
-    });
+    // sanitize and cap conversation history to the last 6 messages to keep payloads small
+    const safeHistory = Array.isArray(history)
+      ? history.filter((msg) => (msg.role === "user" || msg.role === "assistant")
+        && msg.content).slice(-6)
+      : [];
 
-    const queryVector = embeddingResponse?.embeddings[0]?.values;
-
-    // connect db
-    const mongoClient = await connectToMongo();
-    const collection = mongoClient.db("portfolio_rag").collection("resume_chunks");
-
-    // define vector similarity aggregation pipeline for mongodb
-    const pipeline = [
+    // Build the full message array combining system instructions, recent history, and current query
+    const conversationMessages = [
       {
-        // vector search stage - match user query vector with resume vectors
-        $vectorSearch: {
-          index: "vector_index",    // mongodb atlas par banaye gaye index ka exact naam
-          path: "embedding",        // collection ke document mein kis field mein vector hai
-          queryVector: queryVector,  // user ke sawaal ka 3072 numbers wala vector
-          numCandidates: 30,        // atlas pehle 30 nearest vectors scan karega
-          limit: 5,
-        }
+        role: "system",
+        content: getSystemPrompt()
       },
+      ...safeHistory,
       {
-        // projection stage: only pick required fields
-        $project: {
-          _id: 0,             // remove _id field from the result
-          text: 1,            // retain the text from resume chunk
-          score: { $meta: "vectorSearchScore" }  // include the similarity score in the result
-        },
-      },
+        role: "user",
+        content: message,
+      }
     ];
 
-    const matchedChunks = await collection.aggregate(pipeline).toArray();
+    // initial LLM call to decide whether to reply directly or invoke a tool
+    const initialResponse = await groq.chat.completions.create({
+      model: "openai/gpt-oss-120b",
+      messages: conversationMessages,
+      tools: tools,
+      tool_choice: "auto",
+    });
 
-    const contextText = matchedChunks.map((chunk) => chunk.text).join("\n\n---\n\n");
+    const responseMsg = initialResponse?.choices[0]?.message;
 
-    // send context and prompt to groq llm
+    // return the response directly if no tool calls were requested
+    if (!responseMsg?.tool_calls || responseMsg?.tool_calls?.length === 0) {
+      return new Response(responseMsg.content || "", {
+        headers: {
+          ...corsHeaders,
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "no-cache",
+        }
+      })
+    }
+
+    // execute requested tool calls and append their results to the conversation context
+    conversationMessages.push(responseMsg);
+    for (const toolCall of responseMsg.tool_calls) {
+      const toolResult = await executeTool(toolCall, message);
+
+      conversationMessages.push({
+        role: "tool",
+        tool_call_id: toolCall.id,
+        name: toolCall.function.name,
+        content: toolResult,
+      });
+    }
+
+    // stream the final LLM response using the retrieved tool data
     const stream = await groq.chat.completions.create({
       model: "openai/gpt-oss-120b",
-      messages: [
-        {
-          role: "system",
-          content: getSystemPrompt(contextText),
-        },
-        {
-          role: "user",
-          content: message,
-        },
-      ],
+      messages: conversationMessages,
       stream: true,
     });
 
-    // convert string characters to binary bytes
+    // encoder to convert string tokens into UTF-8 byte chunks
     const textEncoder = new TextEncoder();
 
-    // readableStream banate hain taaki browser ko token-by-token stream mil sake
+    // create a ReadableStream to deliver tokens to the client in real time
     const readableStream = new ReadableStream({
       async start(controller) {
 
-        // iterate every new token chunk from groq
+        // read each streamed token chunk from Groq
         for await (const chunk of stream) {
           const content = chunk?.choices[0]?.delta?.content || "";
           if (content) {
-            // token ko binary format mein pack karke stream pipe mein bhej do
+            // encode and push the token chunk into the response stream
             controller.enqueue(textEncoder.encode(content));
           }
         }
 
-        // poora answer khatam hote hi stream pipeline safely close kar do
+        // close the stream cleanly once all tokens have been sent
         controller.close();
       }
     });
 
-    // send the readableStream as response to the browser
+    // return the streaming response to the browser
     return new Response(readableStream, {
       headers: {
         ...corsHeaders,
-        "Content-Type": "text/plain; charset=utf-8", // Plain text stream format
-        "Cache-Control": "no-cache",  // Browser ko cache karne se rokta hai taaki real-time data dikhe
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "no-cache",
       },
     });
   }
@@ -148,3 +142,4 @@ export default async (req) => {
     });
   }
 };
+// ================================================================================

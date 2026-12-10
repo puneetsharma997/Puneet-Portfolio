@@ -57,6 +57,14 @@ const AIChat = () => {
 
   // function to send messages and stream ai response
   const handleSendMessages = async (textMsg) => {
+    const recentHistory = messages
+    ?.filter((msg) => msg.content && msg.content.trim() !== "")
+    ?.slice(-6)
+    ?.map((msg) => ({
+      role: msg.role,
+      content: msg.content,
+    }));
+
     const text = typeof textMsg === "string" ? textMsg : inputValue;
 
     // prevent submission if input is empty or request is already running
@@ -79,7 +87,10 @@ const AIChat = () => {
       const response = await fetch("/.netlify/functions/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text }),
+        body: JSON.stringify({
+          message: text,
+          history: recentHistory,
+        }),
       });
 
       if (!response.ok) {
