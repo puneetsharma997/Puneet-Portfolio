@@ -35,6 +35,7 @@ const AIChat = () => {
     { key: 1, question: "Tell me about your experience." },
     { key: 2, question: "What technologies do you use?" },
     { key: 3, question: "Tell me about your projects." },
+    { key: 4, question: "Show me your latest GitHub repos." },
   ];
 
   // function to handle onclick on questions chips
@@ -58,12 +59,12 @@ const AIChat = () => {
   // function to send messages and stream ai response
   const handleSendMessages = async (textMsg) => {
     const recentHistory = messages
-    ?.filter((msg) => msg.content && msg.content.trim() !== "")
-    ?.slice(-6)
-    ?.map((msg) => ({
-      role: msg.role,
-      content: msg.content,
-    }));
+      ?.filter((msg) => msg.content && msg.content.trim() !== "")
+      ?.slice(-6)
+      ?.map((msg) => ({
+        role: msg.role,
+        content: msg.content,
+      }));
 
     const text = typeof textMsg === "string" ? textMsg : inputValue;
 
@@ -216,7 +217,16 @@ const AIChat = () => {
                           <div className="bubble">
                             {msg.role === "assistant" ?
                               msg.content ?
-                                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                                <ReactMarkdown
+                                  remarkPlugins={[remarkGfm]}
+                                  components={{
+                                    a: ({ href, children }) => (
+                                      <a href={href} target="_blank" rel="noopener noreferrer">
+                                        {children}
+                                      </a>
+                                    ),
+                                  }}
+                                >
                                   {msg.content}
                                 </ReactMarkdown>
                                 :

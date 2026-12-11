@@ -1,10 +1,8 @@
-/* global process */
 
-import Groq from "groq-sdk";
 import { getSystemPrompt } from "./utils/prompt.js";
-import { executeTool, tools } from "./utils/tools.js";
-
-const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
+import { stepCountIs, streamText } from "ai";
+import { groq } from "@ai-sdk/groq";
+import { agentTools } from "./utils/tools.js";
 
 // cors headers
 const corsHeaders = {
@@ -49,83 +47,22 @@ export default async (req) => {
         && msg.content).slice(-6)
       : [];
 
-    // Build the full message array combining system instructions, recent history, and current query
-    const conversationMessages = [
-      {
-        role: "system",
-        content: getSystemPrompt()
+    // run multi-step agentic stream with automatic tool execution
+    const result = streamText({
+      model: groq("openai/gpt-oss-120b"),
+      instructions: getSystemPrompt(),
+      messages: [...safeHistory, { role: "user", content: message }],
+      tools: agentTools,
+      stopWhen: stepCountIs(5), // allows up to 5 reasoning/tool steps automatically
+      onError({ error }) {
+        console.error("Stream Error:", error);
       },
-      ...safeHistory,
-      {
-        role: "user",
-        content: message,
-      }
-    ];
-
-    // initial LLM call to decide whether to reply directly or invoke a tool
-    const initialResponse = await groq.chat.completions.create({
-      model: "openai/gpt-oss-120b",
-      messages: conversationMessages,
-      tools: tools,
-      tool_choice: "auto",
     });
 
-    const responseMsg = initialResponse?.choices[0]?.message;
+    // return plain text stream compatible with existing react reader
+    const encodedStream = result.textStream.pipeThrough(new TextEncoderStream());
 
-    // return the response directly if no tool calls were requested
-    if (!responseMsg?.tool_calls || responseMsg?.tool_calls?.length === 0) {
-      return new Response(responseMsg.content || "", {
-        headers: {
-          ...corsHeaders,
-          "Content-Type": "text/plain; charset=utf-8",
-          "Cache-Control": "no-cache",
-        }
-      })
-    }
-
-    // execute requested tool calls and append their results to the conversation context
-    conversationMessages.push(responseMsg);
-    for (const toolCall of responseMsg.tool_calls) {
-      const toolResult = await executeTool(toolCall, message);
-
-      conversationMessages.push({
-        role: "tool",
-        tool_call_id: toolCall.id,
-        name: toolCall.function.name,
-        content: toolResult,
-      });
-    }
-
-    // stream the final LLM response using the retrieved tool data
-    const stream = await groq.chat.completions.create({
-      model: "openai/gpt-oss-120b",
-      messages: conversationMessages,
-      stream: true,
-    });
-
-    // encoder to convert string tokens into UTF-8 byte chunks
-    const textEncoder = new TextEncoder();
-
-    // create a ReadableStream to deliver tokens to the client in real time
-    const readableStream = new ReadableStream({
-      async start(controller) {
-
-        // read each streamed token chunk from Groq
-        for await (const chunk of stream) {
-          const content = chunk?.choices[0]?.delta?.content || "";
-          if (content) {
-            // encode and push the token chunk into the response stream
-            controller.enqueue(textEncoder.encode(content));
-          }
-        }
-
-        // close the stream cleanly once all tokens have been sent
-        controller.close();
-      }
-    });
-
-    // return the streaming response to the browser
-    return new Response(readableStream, {
+    return new Response(encodedStream, {
       headers: {
         ...corsHeaders,
         "Content-Type": "text/plain; charset=utf-8",
@@ -133,7 +70,6 @@ export default async (req) => {
       },
     });
   }
-
   catch (error) {
     console.error("Chat Function Error:", error);
     return new Response(JSON.stringify({ error: error.message }), {
@@ -142,4 +78,3 @@ export default async (req) => {
     });
   }
 };
-// ================================================================================
