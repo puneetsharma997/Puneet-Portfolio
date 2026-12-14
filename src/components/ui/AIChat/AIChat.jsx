@@ -14,6 +14,9 @@ const AIChat = () => {
   const [messages, setMessages] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
 
+  // track the live agent status label shown while tools are executing
+  const [agentStatus, setAgentStatus] = useState("Thinking...");
+
   const inputRef = useRef(null);
   const msgContainerRef = useRef(null);
 
@@ -73,6 +76,7 @@ const AIChat = () => {
 
     setInputValue("");
     setIsLoading(true);
+    setAgentStatus("Thinking...");
     if (!isExpanded) {
       setIsExpanded(true);
     }
@@ -103,23 +107,49 @@ const AIChat = () => {
       const decoder = new TextDecoder();
       let streamOutput = "";
 
+      // buffer incomplete NDJSON lines across chunk boundaries
+      let buffer = "";
+
       // continuously read streaming chunks until transmission completes
       while (true) {
         const { done, value } = await reader.read();
         if (done) break;
 
-        // decode incoming byte chunk into plain string text
-        streamOutput += decoder.decode(value, { stream: true });
+        // decode incoming bytes and split into complete newline-delimited JSON lines
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
 
-        // update the last assistant message token-by-token in state
-        setMessages((prev) => {
-          const updated = [...prev];
-          updated[updated?.length - 1] = {
-            role: "assistant",
-            content: streamOutput,
-          };
-          return updated;
-        });
+        // keep the last potential incomplete line in the buffer for next chunk
+        buffer = lines.pop() || "";
+
+        for (const line of lines) {
+          if (!line.trim()) continue;
+
+          try {
+            const event = JSON.parse(line);
+
+            // update the live status indicator when tool starts running
+            if (event.type === "status") {
+              setAgentStatus(event.content);
+            }
+
+            // append streamed text tokens to the active assistant message
+            if (event.type === "text") {
+              streamOutput += event.content;
+              setMessages((prev) => {
+                const updated = [...prev];
+                updated[updated?.length - 1] = {
+                  role: "assistant",
+                  content: streamOutput,
+                }
+                return updated;
+              });
+            }
+          }
+          catch (parseError) {
+            console.error("Failed to parse stream event:", parseError);
+          }
+        }
       }
     }
     catch (error) {
@@ -137,6 +167,7 @@ const AIChat = () => {
     }
     finally {
       setIsLoading(false);
+      setAgentStatus("Thinking...");
     }
   };
 
@@ -232,7 +263,7 @@ const AIChat = () => {
                                 :
                                 <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
                                   <Spinner />
-                                  <p style={{ fontSize: "0.9rem" }}>Thinking...</p>
+                                  <p style={{ fontSize: "0.9rem" }}>{agentStatus}</p>
                                 </div>
                               :
                               <p>{msg.content}</p>

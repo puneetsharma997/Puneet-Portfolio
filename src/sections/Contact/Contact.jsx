@@ -6,7 +6,7 @@ import SectionHeading from "../../components/common-comps/SectionHeading/Section
 import { fadeIn, staggerContainer } from "../../utils/motion.js";
 import { socialLinks } from "../../utils/constants.js";
 import CustomButton from "../../components/common-comps/Button/CustomButton.jsx";
-import { UilLinkedin, UilGithub } from "@iconscout/react-unicons";
+import { UilLinkedin, UilEnvelope } from "@iconscout/react-unicons";
 import AnimatedTextLink from "../../components/common-comps/AnimatedTextLink/AnimatedTextLink.jsx";
 import BlurBlob from "../../components/common-comps/BlurBlob/BlurBlob.jsx";
 import ShootingStars from "../../components/ui/ShootingStars/ShootingStars.jsx";
@@ -74,15 +74,14 @@ const Contact = () => {
                 />
               </a>
 
-              <div className="github">
-                <div className="github-icon">
-                  <UilGithub size={20} />
+              <div className="mail">
+                <div className="mail-icon">
+                  <UilEnvelope size={20} />
                 </div>
 
                 <AnimatedTextLink
-                  href={socialLinks.github}
-                  text={"View Github ➜"}
-                  className="github-text"
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=puneetsharma997@gmail.com&&su=Reaching%20out%20via%20your%20portfolio"
+                  text={"Contact via Gmail"}
                   fontSize="1.1rem"
                   fontWeight={500}
                 />

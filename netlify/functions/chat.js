@@ -4,11 +4,17 @@ import { stepCountIs, streamText } from "ai";
 import { groq } from "@ai-sdk/groq";
 import { agentTools } from "./utils/tools.js";
 
-// cors headers
+// Cors headers
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
+};
+
+// Map internal tool names to user-friendly live status labels
+const TOOL_STATUS_LABELS = {
+  search_resume: "Searching resume...",
+  get_github_repos: "Fetching GitHub repos...",
 };
 
 // =======================================================================
@@ -59,10 +65,47 @@ export default async (req) => {
       },
     });
 
-    // return plain text stream compatible with existing react reader
-    const encodedStream = result.textStream.pipeThrough(new TextEncoderStream());
+    // encode structured NDJSON events (status updates & text chunks) into readable stream
+    const encoder = new TextEncoder();
+    const readableStream = new ReadableStream({
+      async start(controller) {
+        try {
+          // iterate over all agent events including tool calls and text deltas
+          for await (const part of result.stream) {
 
-    return new Response(encodedStream, {
+            // emit a live status event whenever agent invokes a tool
+            if (part.type === "tool-call") {
+              const statusText = TOOL_STATUS_LABELS[part.toolName] || "Working on it...";
+              controller.enqueue(
+                encoder.encode(JSON.stringify({
+                  type: "status", content: statusText
+                }) + "\n")
+              );
+            }
+
+            // emit incremental text chunks as final response
+            if (part.type === "text-delta") {
+              const textChunk = part.text || "";
+              if (textChunk) {
+                controller.enqueue(
+                  encoder.encode(JSON.stringify({
+                    type: "text", content: textChunk
+                  }) + "\n")
+                );
+              }
+            }
+          }
+        }
+        catch (streamError) {
+          console.error("FullStream Error:", streamError);
+        }
+        finally {
+          controller.close();
+        }
+      }
+    });
+
+    return new Response(readableStream, {
       headers: {
         ...corsHeaders,
         "Content-Type": "text/plain; charset=utf-8",
